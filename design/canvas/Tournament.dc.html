@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    :root{
+      --bg:#0B0F0D; --surface:#141B18; --surface-2:#1B2420; --border:#242F29;
+      --text:#F3F6F4; --text-2:#8FA096; --text-3:#5E6C64;
+      --accent: oklch(0.72 0.19 152); --gold: oklch(0.78 0.16 75);
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:'Inter',system-ui,sans-serif;}
+    .screen{width:390px;height:844px;background:var(--bg);color:var(--text);display:flex;flex-direction:column;overflow:hidden;}
+    .content{flex:1;display:flex;flex-direction:column;gap:18px;padding:26px 20px 20px 20px;overflow:hidden;}
+    .topbar{display:flex;align-items:center;gap:10px;}
+    .trophyic{width:38px;height:38px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;}
+    .title{font-family:'Oswald';font-weight:600;font-size:17px;}
+    .subtitle{font-size:12px;color:var(--text-2);margin-top:2px;}
+
+    .tabs{display:flex;gap:22px;border-bottom:1px solid var(--border);}
+    .tab{font-size:13px;font-weight:600;color:var(--text-3);padding-bottom:10px;}
+    .tab.active{color:var(--text);border-bottom:2px solid var(--accent);}
+
+    .table{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+    .trow{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--border);font-size:12px;}
+    .trow:last-child{border-bottom:none;}
+    .thead{color:var(--text-3);font-weight:700;letter-spacing:0.04em;font-size:10px;}
+    .rank{width:16px;color:var(--text-3);font-weight:700;}
+    .qualified{border-left:3px solid var(--accent);}
+    .tname{flex:1;font-weight:600;}
+    .thead .tname{font-weight:700;}
+    .tcol{width:26px;text-align:center;color:var(--text-2);}
+    .thead .tcol{color:var(--text-3);}
+    .tcol.pts{font-weight:700;color:var(--text);}
+
+    .fixture{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
+    .fixturelabel{font-size:10px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--text-3);margin-bottom:6px;}
+    .fixturetext{font-size:13px;font-weight:600;}
+    .fixturemeta{font-size:11px;color:var(--text-2);margin-top:2px;}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+    .topbar,.tabs,.fixture{opacity:0;animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) forwards;}
+    .topbar{animation-delay:0ms;} .tabs{animation-delay:90ms;} .fixture{animation-delay:820ms;}
+    .trow{opacity:0;animation:fadeUp .4s ease forwards;}
+    .trow:nth-child(1){animation-delay:220ms;} .trow:nth-child(2){animation-delay:280ms;}
+    .trow:nth-child(3){animation-delay:340ms;} .trow:nth-child(4){animation-delay:400ms;}
+    .trow:nth-child(5){animation-delay:460ms;} .trow:nth-child(6){animation-delay:520ms;}
+    .trow.qualified{position:relative;}
+    .trow.qualified::after{content:'';position:absolute;inset:0;background:oklch(0.72 0.19 152 / 0.22);animation:sweepFade 1s ease-out forwards;animation-delay:620ms;pointer-events:none;}
+    @keyframes sweepFade{from{opacity:1;}to{opacity:0;}}
+  </style>
+</helmet>
+<div class="screen">
+  <div class="content">
+    <div class="topbar">
+      <div class="trophyic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 4"/><path d="M17 5h3a3 3 0 0 1-3 4"/></svg></div>
+      <div><div class="title">Premier T20 Cup 2026</div><div class="subtitle">Group A &middot; League Stage</div></div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active">Points Table</div>
+      <div class="tab">Fixtures</div>
+      <div class="tab">Stats</div>
+    </div>
+
+    <div class="table">
+      <div class="trow thead"><span class="rank">#</span><span class="tname">Team</span><span class="tcol">P</span><span class="tcol">W</span><span class="tcol">L</span><span class="tcol pts">Pts</span><span class="tcol">NRR</span></div>
+      <div class="trow qualified"><span class="rank">1</span><span class="tname">Mumbai Strikers</span><span class="tcol">8</span><span class="tcol">6</span><span class="tcol">2</span><span class="tcol pts">12</span><span class="tcol">+1.42</span></div>
+      <div class="trow qualified"><span class="rank">2</span><span class="tname">Chennai Kings</span><span class="tcol">8</span><span class="tcol">5</span><span class="tcol">3</span><span class="tcol pts">10</span><span class="tcol">+0.68</span></div>
+      <div class="trow"><span class="rank">3</span><span class="tname">Deccan Blues</span><span class="tcol">8</span><span class="tcol">4</span><span class="tcol">4</span><span class="tcol pts">8</span><span class="tcol">-0.11</span></div>
+      <div class="trow"><span class="rank">4</span><span class="tname">Western CC</span><span class="tcol">8</span><span class="tcol">3</span><span class="tcol">5</span><span class="tcol pts">6</span><span class="tcol">-0.54</span></div>
+      <div class="trow"><span class="rank">5</span><span class="tname">Coastal Titans</span><span class="tcol">8</span><span class="tcol">2</span><span class="tcol">6</span><span class="tcol pts">4</span><span class="tcol">-1.29</span></div>
+    </div>
+
+    <div class="fixture">
+      <div class="fixturelabel">Next fixture</div>
+      <div class="fixturetext">Mumbai Strikers vs Chennai Kings</div>
+      <div class="fixturemeta">Tomorrow &middot; 2:00 PM &middot; Wankhede Ground</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

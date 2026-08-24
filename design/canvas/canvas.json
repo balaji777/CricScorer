@@ -1,0 +1,53 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html", "x": 0, "y": 0, "w": 390, "h": 844, "page": "directions" },
+    { "file": "DirectionB.dc.html", "x": 470, "y": 0, "w": 390, "h": 844, "page": "directions" },
+    { "file": "DirectionC.dc.html", "x": 940, "y": 0, "w": 390, "h": 844, "page": "directions" },
+
+    { "file": "SignIn.dc.html", "x": 0, "y": 0, "w": 390, "h": 844, "page": "full-flow" },
+    { "file": "CreateAccount.dc.html", "x": 470, "y": 0, "w": 390, "h": 844, "page": "full-flow" },
+    { "file": "Home.dc.html", "x": 940, "y": 0, "w": 390, "h": 844, "page": "full-flow" },
+    { "file": "TeamSquad.dc.html", "x": 1410, "y": 0, "w": 390, "h": 844, "page": "full-flow" },
+    { "file": "MatchSetup.dc.html", "x": 1880, "y": 0, "w": 390, "h": 844, "page": "full-flow" },
+    { "file": "SelectSquad.dc.html", "x": 2350, "y": 0, "w": 390, "h": 844, "page": "full-flow" },
+    { "file": "Scoring.dc.html", "x": 2820, "y": 0, "w": 390, "h": 844, "page": "full-flow" },
+    { "file": "MatchCentre.dc.html", "x": 3290, "y": 0, "w": 390, "h": 844, "page": "full-flow" },
+    { "file": "Report.dc.html", "x": 3760, "y": 0, "w": 390, "h": 844, "page": "full-flow" },
+    { "file": "Analytics.dc.html", "x": 4230, "y": 0, "w": 390, "h": 844, "page": "full-flow" },
+    { "file": "Tournament.dc.html", "x": 4700, "y": 0, "w": 390, "h": 844, "page": "full-flow" },
+    { "file": "ClubAdmin.dc.html", "x": 5170, "y": 0, "w": 390, "h": 844, "page": "full-flow" },
+
+    { "file": "Settings.dc.html", "x": 0, "y": 0, "w": 390, "h": 844, "page": "appearance" },
+    { "file": "HomeLight.dc.html", "x": 470, "y": 0, "w": 390, "h": 844, "page": "appearance" }
+  ],
+  "annotations": [
+    { "id": "intro", "x": 0, "y": -230, "w": 760, "text": "CricScorer — Scoring Dashboard, 3 direction options\nThis is the highest-priority screen from the plan (one/two-tap ball entry). Pick a direction and I'll carry it across all planned pages.", "page": "directions" },
+    { "id": "note-a", "x": 0, "y": -110, "w": 390, "text": "Direction A — Dark Stadium Broadcast\nNear-black + pitch-green/amber accents, condensed numerals. Best for night matches and glanceable scoreboards.", "page": "directions" },
+    { "id": "note-b", "x": 470, "y": -110, "w": 390, "text": "Direction B — Clean Daylight Minimal\nWarm off-white, single green accent, geometric sans. Best for outdoor daylight legibility and a calm utility feel.", "page": "directions" },
+    { "id": "note-c", "x": 940, "y": -110, "w": 390, "text": "Direction C — Grass & Chalk Editorial\nParchment tones, pitch-green + ball-red, slab serif + ledger lines. Distinctive, cricket-specific character.", "page": "directions" },
+    { "id": "motion", "x": 0, "y": 870, "w": 1330, "text": "Motion (same across all three): the LIVE dot pulses every 1.6s to signal real-time sync. The newest ball chip pops in over ~200ms as confirmation the delivery was recorded. Every keypad key scales down 4% on press for tactile feedback. None of this blocks the next tap.", "page": "directions" },
+
+    { "id": "flow-intro", "x": 0, "y": -260, "w": 5560, "text": "CricScorer — end-to-end flow (Dark Stadium Broadcast direction)\nSign In -> Create Account -> Home -> Team & Squad -> Match Setup/Toss -> Select Playing XI -> Scoring -> Match Centre (live viewer) -> Result + PDF report -> Analytics -> Tournament -> Club Admin. Sample data throughout is placeholder to show realistic density, not a real match. See the \"Appearance\" page for the light/dark theme toggle.", "page": "full-flow" },
+    { "id": "flow-1", "x": 0, "y": -80, "w": 390, "text": "1 · Sign In", "page": "full-flow" },
+    { "id": "flow-2", "x": 470, "y": -80, "w": 390, "text": "2 · Create Account", "page": "full-flow" },
+    { "id": "flow-3", "x": 940, "y": -80, "w": 390, "text": "3 · Home Dashboard", "page": "full-flow" },
+    { "id": "flow-4", "x": 1410, "y": -80, "w": 390, "text": "4 · Team & Squad", "page": "full-flow" },
+    { "id": "flow-5", "x": 1880, "y": -80, "w": 390, "text": "5 · Match Setup — Toss", "page": "full-flow" },
+    { "id": "flow-6", "x": 2350, "y": -80, "w": 390, "text": "6 · Select Playing XI", "page": "full-flow" },
+    { "id": "flow-7", "x": 2820, "y": -80, "w": 390, "text": "7 · Scoring Dashboard", "page": "full-flow" },
+    { "id": "flow-8", "x": 3290, "y": -80, "w": 390, "text": "8 · Match Centre (live viewer)", "page": "full-flow" },
+    { "id": "flow-9", "x": 3760, "y": -80, "w": 390, "text": "9 · Result + PDF Report", "page": "full-flow" },
+    { "id": "flow-10", "x": 4230, "y": -80, "w": 390, "text": "10 · Player Analytics", "page": "full-flow" },
+    { "id": "flow-11", "x": 4700, "y": -80, "w": 390, "text": "11 · Tournament Points Table", "page": "full-flow" },
+    { "id": "flow-12", "x": 5170, "y": -80, "w": 390, "text": "12 · Club Admin", "page": "full-flow" },
+    { "id": "flow-motion", "x": 0, "y": 870, "w": 5560, "text": "Motion notes: every screen's content cascades in with a short staggered fade+rise on load (40-90ms between sections) so the page never just 'snaps in'. Sign In / Create Account's logo glow breathes gently (3.2s). Match Setup's toss coin does one 2.4s flip-and-settle reveal. Select Playing XI pops each checkbox in as it's selected. Scoring/Match Centre pulse the LIVE dot and pop in the newest ball chip. The PDF report card shows a checkmark draw-in on the 'Ready' state and a bouncing trophy reveal. Analytics grows its bar chart and stacked bar from zero. Tournament flashes a brief highlight sweep over the two qualifying rows. Every tappable row/card/button gives a quick press-scale (4-6%) for tactile confirmation — nothing here blocks the next action.", "page": "full-flow" },
+
+    { "id": "appearance-intro", "x": 0, "y": -190, "w": 860, "text": "Appearance — Light / Dark mode\nSettings has a real interactive theme toggle (click the switch — it animates and actually re-renders the swatch state). HomeLight shows the same Home screen re-themed light, proving the component system holds up in both modes, not just a promise.", "page": "appearance" }
+  ],
+  "pages": [
+    { "id": "directions", "name": "Directions" },
+    { "id": "full-flow", "name": "Full Flow" },
+    { "id": "appearance", "name": "Appearance" }
+  ],
+  "launch": { "view": "canvas", "page": "full-flow" }
+}

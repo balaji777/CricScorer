@@ -1,0 +1,120 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    :root{
+      --bg:#0B0F0D; --surface:#141B18; --surface-2:#1B2420; --border:#242F29;
+      --text:#F3F6F4; --text-2:#8FA096; --text-3:#5E6C64;
+      --accent: oklch(0.72 0.19 152); --gold: oklch(0.78 0.16 75);
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:'Inter',system-ui,sans-serif;}
+    .screen{width:390px;height:844px;background:var(--bg);color:var(--text);display:flex;flex-direction:column;overflow:hidden;}
+    .content{flex:1;display:flex;flex-direction:column;gap:18px;padding:26px 20px 20px 20px;overflow:hidden;}
+    .topbar{display:flex;align-items:center;gap:12px;}
+    .avatar{width:42px;height:42px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--accent);}
+    .pname{font-size:15px;font-weight:700;}
+    .prole{font-size:12px;color:var(--text-2);}
+
+    .tabs{display:flex;gap:22px;border-bottom:1px solid var(--border);}
+    .tab{font-size:13px;font-weight:600;color:var(--text-3);padding-bottom:10px;}
+    .tab.active{color:var(--text);border-bottom:2px solid var(--accent);}
+
+    .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+    .stattile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 10px;}
+    .statval{font-family:'Oswald';font-size:20px;font-weight:600;}
+    .statlabel{font-size:10px;color:var(--text-3);margin-top:3px;font-weight:600;letter-spacing:0.03em;}
+
+    .chartcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;}
+    .chartlabel{font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px;}
+    .bars{display:flex;align-items:flex-end;gap:10px;height:100px;}
+    .barcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;}
+    .barval{font-size:10px;font-weight:700;color:var(--text-2);}
+    .bar{width:100%;border-radius:6px 6px 2px 2px;background:var(--surface-2);border:1px solid var(--border);}
+    .bar.hi{background:var(--accent);border-color:var(--accent);}
+    .barx{font-size:10px;color:var(--text-3);margin-top:2px;}
+
+    .breakcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;}
+    .stackbar{display:flex;height:12px;border-radius:999px;overflow:hidden;margin-top:10px;}
+    .legend{display:flex;gap:14px;margin-top:10px;}
+    .legenditem{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-2);}
+    .dot{width:8px;height:8px;border-radius:999px;}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+    .topbar,.tabs,.chartcard,.breakcard{opacity:0;animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) forwards;}
+    .topbar{animation-delay:0ms;} .tabs{animation-delay:90ms;}
+    .chartcard{animation-delay:560ms;} .breakcard{animation-delay:900ms;}
+    .stattile{opacity:0;animation:fadeUp .4s ease forwards;}
+    .stattile:nth-child(1){animation-delay:200ms;} .stattile:nth-child(2){animation-delay:250ms;}
+    .stattile:nth-child(3){animation-delay:300ms;} .stattile:nth-child(4){animation-delay:350ms;}
+    .stattile:nth-child(5){animation-delay:400ms;} .stattile:nth-child(6){animation-delay:450ms;}
+    .bar{transform:scaleY(0);transform-origin:bottom;animation:growBar .55s cubic-bezier(.2,.8,.2,1) forwards;}
+    .barcol:nth-child(1) .bar{animation-delay:640ms;} .barcol:nth-child(2) .bar{animation-delay:690ms;}
+    .barcol:nth-child(3) .bar{animation-delay:740ms;} .barcol:nth-child(4) .bar{animation-delay:790ms;}
+    .barcol:nth-child(5) .bar{animation-delay:840ms;} .barcol:nth-child(6) .bar{animation-delay:890ms;}
+    @keyframes growBar{to{transform:scaleY(1);}}
+    .stackbar > div{transform:scaleX(0);transform-origin:left;animation:growBarX .5s ease forwards;}
+    .stackbar > div:nth-child(1){animation-delay:980ms;} .stackbar > div:nth-child(2){animation-delay:1030ms;} .stackbar > div:nth-child(3){animation-delay:1080ms;}
+    @keyframes growBarX{to{transform:scaleX(1);}}
+  </style>
+</helmet>
+<div class="screen">
+  <div class="content">
+    <div class="topbar">
+      <div class="avatar">RS</div>
+      <div><div class="pname">Rohit Sharma</div><div class="prole">Opening Batter &middot; Mumbai Strikers</div></div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active">Overview</div>
+      <div class="tab">Batting</div>
+      <div class="tab">Bowling</div>
+      <div class="tab">Matches</div>
+    </div>
+
+    <div class="statgrid">
+      <div class="stattile"><div class="statval">86</div><div class="statlabel">MATCHES</div></div>
+      <div class="stattile"><div class="statval">3,542</div><div class="statlabel">RUNS</div></div>
+      <div class="stattile"><div class="statval">48.6</div><div class="statlabel">AVERAGE</div></div>
+      <div class="stattile"><div class="statval">148.2</div><div class="statlabel">STRIKE RATE</div></div>
+      <div class="stattile"><div class="statval">4 / 21</div><div class="statlabel">100s / 50s</div></div>
+      <div class="stattile"><div class="statval">124*</div><div class="statlabel">HIGHEST</div></div>
+    </div>
+
+    <div class="chartcard">
+      <div class="chartlabel">Runs per innings &middot; last 6</div>
+      <div class="bars">
+        <div class="barcol"><span class="barval">22</span><div class="bar" style="height:32%"></div><span class="barx">M1</span></div>
+        <div class="barcol"><span class="barval">45</span><div class="bar" style="height:56%"></div><span class="barx">M2</span></div>
+        <div class="barcol"><span class="barval">8</span><div class="bar" style="height:14%"></div><span class="barx">M3</span></div>
+        <div class="barcol"><span class="barval">91</span><div class="bar hi" style="height:96%"></div><span class="barx">M4</span></div>
+        <div class="barcol"><span class="barval">34</span><div class="bar" style="height:44%"></div><span class="barx">M5</span></div>
+        <div class="barcol"><span class="barval">58</span><div class="bar" style="height:68%"></div><span class="barx">M6</span></div>
+      </div>
+    </div>
+
+    <div class="breakcard">
+      <div class="chartlabel" style="margin-bottom:0">Run breakdown</div>
+      <div class="stackbar">
+        <div style="width:46%;background:var(--text-3)"></div>
+        <div style="width:32%;background:var(--accent)"></div>
+        <div style="width:22%;background:var(--gold)"></div>
+      </div>
+      <div class="legend">
+        <div class="legenditem"><span class="dot" style="background:var(--text-3)"></span>Singles/2s 46%</div>
+        <div class="legenditem"><span class="dot" style="background:var(--accent)"></span>Fours 32%</div>
+        <div class="legenditem"><span class="dot" style="background:var(--gold)"></span>Sixes 22%</div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

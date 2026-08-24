@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    :root{
+      --bg:#0B0F0D; --surface:#141B18; --surface-2:#1B2420; --border:#242F29;
+      --text:#F3F6F4; --text-2:#8FA096; --text-3:#5E6C64;
+      --accent: oklch(0.72 0.19 152);
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:'Inter',system-ui,sans-serif;}
+    .screen{width:390px;height:844px;background:var(--bg);color:var(--text);display:flex;flex-direction:column;overflow:hidden;}
+    .content{flex:1;display:flex;flex-direction:column;gap:20px;padding:26px 20px 20px 20px;overflow:hidden;}
+    .topbar{display:flex;align-items:center;gap:12px;}
+    .crest{width:44px;height:44px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);flex-shrink:0;}
+    .title{font-family:'Oswald';font-weight:600;font-size:17px;flex:1;}
+    .subtitle{font-size:12px;color:var(--text-2);margin-top:2px;}
+    .icnbtn{width:34px;height:34px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-2);flex-shrink:0;}
+
+    .statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+    .stattile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 10px;}
+    .statval{font-family:'Oswald';font-size:19px;font-weight:600;}
+    .statlabel{font-size:10px;color:var(--text-3);margin-top:3px;font-weight:600;}
+
+    .section-label{font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--text-3);margin-bottom:10px;}
+    .list{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+    .row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--border);}
+    .row:last-child{border-bottom:none;}
+    .avatar{width:36px;height:36px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--accent);flex-shrink:0;}
+    .rowname{flex:1;font-size:13px;font-weight:600;}
+    .rowmeta{font-size:11px;color:var(--text-2);}
+    .chev{color:var(--text-3);}
+    .rolepill{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);}
+
+    .footer{padding:14px 20px 20px 20px;border-top:1px solid var(--border);}
+    .btn-outline{height:48px;border-radius:12px;border:1px solid var(--border);color:var(--text);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform 100ms ease;}
+    .btn-outline:active{transform:scale(0.96);}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+    .topbar{opacity:0;animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) forwards;}
+    .stattile{opacity:0;animation:fadeUp .4s ease forwards;}
+    .stattile:nth-child(1){animation-delay:120ms;} .stattile:nth-child(2){animation-delay:170ms;} .stattile:nth-child(3){animation-delay:220ms;}
+    .row{opacity:0;animation:fadeUp .4s ease forwards;transition:background 100ms ease,transform 100ms ease;}
+    .row:nth-child(1){animation-delay:320ms;} .row:nth-child(2){animation-delay:380ms;} .row:nth-child(3){animation-delay:440ms;}
+    .row:active{background:var(--surface-2);transform:scale(0.99);}
+  </style>
+</helmet>
+<div class="screen">
+  <div class="content">
+    <div class="topbar">
+      <div class="crest"></div>
+      <div><div class="title">Western Cricket Club</div><div class="subtitle">Est. 2009 &middot; Mumbai</div></div>
+      <div class="icnbtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 0 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 0 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 0 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 0 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></div>
+    </div>
+
+    <div class="statrow">
+      <div class="stattile"><div class="statval">6</div><div class="statlabel">TEAMS</div></div>
+      <div class="stattile"><div class="statval">84</div><div class="statlabel">MEMBERS</div></div>
+      <div class="stattile"><div class="statval">2026</div><div class="statlabel">SEASON</div></div>
+    </div>
+
+    <div>
+      <div class="section-label">Teams</div>
+      <div class="list">
+        <div class="row"><div class="avatar">MS</div><div><div class="rowname">Mumbai Strikers</div><div class="rowmeta">18 members</div></div><span style="flex:1"></span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+        <div class="row"><div class="avatar">U19</div><div><div class="rowname">Strikers U19</div><div class="rowmeta">15 members</div></div><span style="flex:1"></span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+        <div class="row"><div class="avatar">WC</div><div><div class="rowname">Women's Cricket</div><div class="rowmeta">14 members</div></div><span style="flex:1"></span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Admins</div>
+      <div class="list">
+        <div class="row"><div class="avatar">AR</div><div class="rowname">Arjun Rao</div><span style="flex:1"></span><span class="rolepill">Owner</span></div>
+        <div class="row"><div class="avatar">MP</div><div class="rowname">Meera Pillai</div><span style="flex:1"></span><span class="rolepill">Admin</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="btn-outline">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>
+      Invite Member
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

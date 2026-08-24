@@ -1,0 +1,119 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    :root{
+      --bg:#0B0F0D; --surface:#141B18; --surface-2:#1B2420; --border:#242F29;
+      --text:#F3F6F4; --text-2:#8FA096; --text-3:#5E6C64;
+      --accent: oklch(0.72 0.19 152); --live: oklch(0.78 0.16 75);
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:'Inter',system-ui,sans-serif;}
+    .screen{width:390px;height:844px;background:var(--bg);color:var(--text);display:flex;flex-direction:column;overflow:hidden;}
+    .content{flex:1;display:flex;flex-direction:column;gap:18px;padding:26px 20px 16px 20px;overflow:hidden;}
+    .topbar{display:flex;align-items:center;gap:12px;}
+    .icnbtn{width:34px;height:34px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-2);flex-shrink:0;}
+    .title{font-family:'Oswald';font-weight:600;font-size:18px;flex:1;}
+
+    .statusrow{display:flex;align-items:center;justify-content:space-between;}
+    .match-label{font-size:13px;color:var(--text-2);}
+    .live-badge{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:5px 10px 5px 8px;}
+    .live-dot{width:7px;height:7px;border-radius:999px;background:var(--live);animation:pulseDot 1.6s ease-in-out infinite;}
+    @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.45;transform:scale(0.8);}}
+    .live-text{font-size:11px;font-weight:700;color:var(--live);}
+
+    .score{font-family:'Oswald';font-weight:700;font-size:36px;}
+    .overs{font-size:15px;color:var(--text-2);margin-left:8px;}
+    .targetline{font-size:13px;color:var(--text-2);margin-top:4px;}
+    .targetline b{color:var(--accent);font-weight:700;}
+
+    .tabs{display:flex;gap:22px;border-bottom:1px solid var(--border);}
+    .tab{font-size:13px;font-weight:600;color:var(--text-3);padding-bottom:10px;}
+    .tab.active{color:var(--text);border-bottom:2px solid var(--accent);}
+
+    .prevrow{font-size:12px;color:var(--text-2);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 12px;}
+
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;}
+    .row-head{display:flex;gap:10px;font-size:10px;font-weight:700;letter-spacing:0.06em;color:var(--text-3);padding-bottom:8px;border-bottom:1px solid var(--border);}
+    .col-name{flex:1;}
+    .col-stat{width:38px;text-align:right;}
+    .brow{display:flex;align-items:center;gap:10px;padding:9px 0;}
+    .bname{flex:1;font-size:14px;font-weight:600;}
+    .bname.dim{color:var(--text-2);font-weight:500;}
+    .bstat{width:38px;text-align:right;font-size:13px;font-weight:600;color:var(--text-2);}
+    .yettobat{font-size:12px;color:var(--text-3);padding-top:8px;border-top:1px solid var(--border);margin-top:4px;}
+
+    .fowlabel{font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--text-3);}
+    .fowrow{font-size:12px;color:var(--text-2);margin-top:8px;line-height:1.7;}
+    .fowrow b{color:var(--text);}
+
+    .footer{padding:14px 20px 20px 20px;border-top:1px solid var(--border);display:flex;gap:10px;}
+    .btn-outline{flex:1;height:48px;border-radius:12px;border:1px solid var(--border);color:var(--text);font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;}
+    .btn-outline.primary{background:var(--accent);color:#06110C;border-color:var(--accent);}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+    .content > *{opacity:0;animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) forwards;}
+    .content > *:nth-child(1){animation-delay:0ms;}
+    .content > *:nth-child(2){animation-delay:80ms;}
+    .content > *:nth-child(3){animation-delay:170ms;}
+    .content > *:nth-child(4){animation-delay:250ms;}
+    .content > *:nth-child(5){animation-delay:330ms;}
+    .content > *:nth-child(6){animation-delay:410ms;}
+    .tab,.prevrow{transition:transform 100ms ease,background 100ms ease;}
+    .tab:active,.prevrow:active{transform:scale(0.98);}
+    .btn-outline{transition:transform 100ms ease;}
+    .btn-outline:active{transform:scale(0.96);}
+  </style>
+</helmet>
+<div class="screen">
+  <div class="content">
+    <div class="topbar">
+      <div class="icnbtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title">Match Centre</div>
+      <div class="icnbtn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg></div>
+    </div>
+
+    <div>
+      <div class="statusrow">
+        <span class="match-label">IND vs AUS &middot; T20 &middot; 2nd Innings</span>
+        <span class="live-badge"><span class="live-dot"></span><span class="live-text">LIVE</span></span>
+      </div>
+      <div style="margin-top:10px"><span class="score">142-4</span><span class="overs">(15.3/20 ov)</span></div>
+      <div class="targetline">Target <b>195</b> &middot; Need 53 off 27 balls &middot; RRR 11.78</div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active">Scorecard</div>
+      <div class="tab">Ball by Ball</div>
+      <div class="tab">Squads</div>
+    </div>
+
+    <div class="prevrow">AUS 1st Innings &middot; 194-6 (20 ov)</div>
+
+    <div class="card">
+      <div class="row-head"><span class="col-name">Batting &middot; IND</span><span class="col-stat">R</span><span class="col-stat">B</span><span class="col-stat">SR</span></div>
+      <div class="brow"><span class="bname">Rohit Sharma*</span><span class="bstat">58</span><span class="bstat">34</span><span class="bstat">170.6</span></div>
+      <div class="brow"><span class="bname dim">Hardik Pandya</span><span class="bstat">22</span><span class="bstat">18</span><span class="bstat">122.2</span></div>
+      <div class="yettobat">Yet to bat: I. Kishan, S. Yadav, R. Jadeja</div>
+    </div>
+
+    <div class="card">
+      <div class="fowlabel">Fall of wickets</div>
+      <div class="fowrow"><b>1-32</b> (3.2) &middot; <b>2-58</b> (7.1) &middot; <b>3-95</b> (11.4) &middot; <b>4-142</b> (15.1)</div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="btn-outline">Live commentary</div>
+    <div class="btn-outline primary">Share <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg></div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

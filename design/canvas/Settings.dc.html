@@ -1,0 +1,152 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    :root{
+      --bg:#0B0F0D; --surface:#141B18; --surface-2:#1B2420; --border:#242F29;
+      --text:#F3F6F4; --text-2:#8FA096; --text-3:#5E6C64;
+      --accent: oklch(0.72 0.19 152); --accent-strong: oklch(0.58 0.19 152);
+      --gold: oklch(0.78 0.16 75);
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:'Inter',system-ui,sans-serif;}
+    .screen{width:390px;height:844px;background:var(--bg);color:var(--text);display:flex;flex-direction:column;overflow:hidden;}
+    .content{flex:1;display:flex;flex-direction:column;gap:20px;padding:26px 20px 20px 20px;overflow:hidden;}
+    .topbar{display:flex;align-items:center;gap:12px;}
+    .icnbtn{width:34px;height:34px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-2);flex-shrink:0;}
+    .title{font-family:'Oswald';font-weight:600;font-size:19px;}
+
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;}
+    .card-label{font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px;}
+    .themerow{display:flex;align-items:center;justify-content:space-between;}
+    .themerow .name{font-size:14px;font-weight:600;}
+    .themerow .desc{font-size:11px;color:var(--text-3);margin-top:2px;}
+
+    .track{position:relative;width:58px;height:32px;border-radius:999px;padding:3px;cursor:pointer;transition:background 320ms ease;flex-shrink:0;}
+    .track svg{position:absolute;top:9px;transition:opacity 320ms ease;}
+    .sunicon{left:8px;color:var(--gold);}
+    .moonicon{right:8px;color:var(--text);}
+    .knob{width:26px;height:26px;border-radius:999px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.35);transition:transform 320ms cubic-bezier(.34,1.4,.4,1);position:relative;}
+
+    .themelabel{font-size:12px;color:var(--text-2);margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
+    .themelabel b{color:var(--text);}
+
+    .swatchrow{display:flex;gap:10px;margin-top:14px;}
+    .swatch{flex:1;border-radius:12px;border:2px solid var(--border);overflow:hidden;transition:border-color 320ms ease;}
+    .swatchtop{padding:12px;position:relative;}
+    .swatchtop .sample{font-family:'Oswald';font-weight:700;font-size:18px;}
+    .swatchtop .bar{width:26px;height:4px;border-radius:999px;margin-top:6px;}
+    .badge{position:absolute;top:8px;right:8px;width:16px;height:16px;border-radius:999px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#06110C;}
+    .swatchlabel{font-size:11px;font-weight:700;text-align:center;padding:8px 0;background:var(--surface-2);color:var(--text-2);}
+
+    .section{display:flex;flex-direction:column;}
+    .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+    .row:last-child{border-bottom:none;}
+    .avatar{width:36px;height:36px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--accent);flex-shrink:0;}
+    .rowname{flex:1;}
+    .rowname .n{font-size:13px;font-weight:600;}
+    .rowname .m{font-size:11px;color:var(--text-3);margin-top:1px;}
+    .signout{font-size:13px;font-weight:600;color:oklch(0.62 0.19 25);}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+    .content > *{opacity:0;animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) forwards;}
+    .content > *:nth-child(1){animation-delay:0ms;}
+    .content > *:nth-child(2){animation-delay:100ms;}
+    .content > *:nth-child(3){animation-delay:260ms;}
+    .row{opacity:0;animation:fadeUp .4s ease forwards;transition:background 100ms ease;}
+    .row:nth-child(1){animation-delay:340ms;} .row:nth-child(2){animation-delay:390ms;} .row:nth-child(3){animation-delay:440ms;}
+    .row:active{background:var(--surface-2);}
+  </style>
+</helmet>
+<div class="screen">
+  <div class="content">
+    <div class="topbar">
+      <div class="icnbtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title">Settings</div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Appearance</div>
+      <div class="themerow">
+        <div>
+          <div class="name">Theme</div>
+          <div class="desc">Tap to switch instantly</div>
+        </div>
+        <div class="track" style="background:{{trackBg}}" onClick="{{toggleTheme}}">
+          <svg class="sunicon" style="opacity:{{sunOpacity}}" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.2" y1="19.8" x2="5.6" y2="18.4"/><line x1="18.4" y1="5.6" x2="19.8" y2="4.2"/></svg>
+          <svg class="moonicon" style="opacity:{{moonOpacity}}" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+          <div class="knob" style="transform: translateX({{knobX}}px)"></div>
+        </div>
+      </div>
+      <div class="themelabel">Currently using <b>{{themeLabel}} mode</b> &mdash; matches your device by default, override it here.</div>
+
+      <div class="swatchrow">
+        <div class="swatch" style="border-color:{{lightBorder}}">
+          <div class="swatchtop" style="background:#FAF9F6">
+            <sc-if value="{{notDark}}" hint-placeholder-val="{{false}}"><div class="badge"><svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></sc-if>
+            <div class="sample" style="color:#1F2937">142-4</div>
+            <div class="bar" style="background:oklch(0.55 0.13 155)"></div>
+          </div>
+          <div class="swatchlabel">Light</div>
+        </div>
+        <div class="swatch" style="border-color:{{darkBorder}}">
+          <div class="swatchtop" style="background:#0B0F0D">
+            <sc-if value="{{dark}}" hint-placeholder-val="{{true}}"><div class="badge"><svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div></sc-if>
+            <div class="sample" style="color:#F3F6F4">142-4</div>
+            <div class="bar" style="background:oklch(0.72 0.19 152)"></div>
+          </div>
+          <div class="swatchlabel">Dark</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="row">
+        <div class="avatar">AR</div>
+        <div class="rowname"><div class="n">Arjun Rao</div><div class="m">arjun@westerncc.com</div></div>
+      </div>
+      <div class="row">
+        <div class="avatar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+        <div class="rowname"><div class="n">Notifications</div><div class="m">Match starts, wickets, results</div></div>
+      </div>
+      <div class="row">
+        <div class="avatar" style="color:oklch(0.62 0.19 25)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+        <div class="rowname"><div class="signout">Sign out</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script data-dc-script>
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    this.state = { dark: true };
+  }
+  renderVals(){
+    var dark = this.state.dark;
+    var self = this;
+    return {
+      dark: dark,
+      notDark: !dark,
+      toggleTheme: function(){ self.setState({ dark: !self.state.dark }); },
+      knobX: dark ? 27 : 3,
+      trackBg: dark ? 'var(--surface-2)' : 'oklch(0.55 0.13 155 / 0.22)',
+      sunOpacity: dark ? 0.35 : 1,
+      moonOpacity: dark ? 1 : 0.35,
+      themeLabel: dark ? 'Dark' : 'Light',
+      lightBorder: dark ? 'var(--border)' : 'oklch(0.55 0.13 155)',
+      darkBorder: dark ? 'var(--accent)' : 'var(--border)'
+    };
+  }
+}
+</script>
+</body>
+</html>

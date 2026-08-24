@@ -1,0 +1,140 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    :root{
+      --bg:#0B0F0D; --surface:#141B18; --surface-2:#1B2420; --border:#242F29;
+      --text:#F3F6F4; --text-2:#8FA096; --text-3:#5E6C64;
+      --accent: oklch(0.72 0.19 152); --accent-strong: oklch(0.58 0.19 152);
+      --gold: oklch(0.78 0.16 75);
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:'Inter',system-ui,sans-serif;}
+    .screen{width:390px;height:844px;background:var(--bg);color:var(--text);display:flex;flex-direction:column;overflow:hidden;}
+    .content{flex:1;display:flex;flex-direction:column;gap:16px;padding:26px 20px 20px 20px;overflow:hidden;}
+    .topbar{display:flex;align-items:center;gap:12px;}
+    .icnbtn{width:34px;height:34px;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-2);flex-shrink:0;}
+    .title{font-family:'Oswald';font-weight:600;font-size:18px;}
+
+    .resultcard{background:linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);border:1px solid oklch(0.72 0.19 152 / 0.4);border-radius:16px;padding:18px;text-align:center;box-shadow:0 8px 24px -14px oklch(0.72 0.19 152 / 0.4);}
+    .trophy{color:var(--gold);margin:0 auto 8px auto;width:30px;}
+    .resulttext{font-size:15px;font-weight:700;}
+    .resultsub{font-size:12px;color:var(--text-2);margin-top:4px;}
+    .mvp{font-size:12px;color:var(--text-2);margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
+    .mvp b{color:var(--gold);}
+
+    .scoresum{display:flex;gap:10px;}
+    .scorerow{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;}
+    .scorerow .team{font-size:11px;color:var(--text-3);font-weight:700;}
+    .scorerow .val{font-family:'Oswald';font-size:18px;font-weight:600;margin-top:2px;}
+
+    .reportcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;}
+    .reporthead{display:flex;align-items:center;gap:10px;}
+    .pdfic{width:38px;height:38px;border-radius:10px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0;}
+    .reporttitle{font-size:14px;font-weight:700;}
+    .reportmeta{font-size:11px;color:var(--text-3);margin-top:2px;}
+
+    .stateswatches{display:flex;gap:10px;margin-top:14px;}
+    .swatch{flex:1;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px;}
+    .swatchlabel{font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-3);margin-bottom:8px;}
+    .progressbar{height:5px;border-radius:999px;background:var(--border);overflow:hidden;position:relative;}
+    .progressbar .fill{position:absolute;inset:0;width:40%;background:var(--accent);border-radius:999px;animation:indeterminate 1.4s ease-in-out infinite;}
+    @keyframes indeterminate{0%{transform:translateX(-100%);}100%{transform:translateX(250%);}}
+    .swatchtext{font-size:11px;color:var(--text-2);margin-top:8px;}
+    .readybadge{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--accent);font-weight:700;}
+    .checkring{width:14px;height:14px;border-radius:999px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#06110C;}
+
+    .actrow{display:flex;gap:10px;margin-top:14px;}
+    .btn-primary{flex:1;height:46px;border-radius:12px;background:var(--accent);color:#06110C;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px;}
+    .btn-outline{flex:1;height:46px;border-radius:12px;border:1px solid var(--border);color:var(--text);font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px;}
+
+    .breakdown{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;}
+    .breaklabel{font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--text-3);margin-bottom:8px;}
+    .brow{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;color:var(--text-2);border-bottom:1px solid var(--border);}
+    .brow:last-child{border-bottom:none;}
+    .brow b{color:var(--text);font-weight:600;}
+
+    .footer{padding:14px 20px 20px 20px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px;}
+    .newmatch{height:50px;border-radius:12px;background:var(--accent);color:#06110C;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;transition:transform 100ms ease;}
+    .newmatch:active{transform:scale(0.97);}
+    .backhome{text-align:center;font-size:12px;color:var(--text-2);}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+    .content > *{opacity:0;animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) forwards;}
+    .content > *:nth-child(1){animation-delay:0ms;}
+    .content > *:nth-child(2){animation-delay:90ms;}
+    .content > *:nth-child(3){animation-delay:200ms;}
+    .content > *:nth-child(4){animation-delay:310ms;}
+    .content > *:nth-child(5){animation-delay:420ms;}
+    .trophy{animation:trophyIn .55s cubic-bezier(.3,1.5,.4,1) .15s both;}
+    @keyframes trophyIn{from{transform:scale(0.4) rotate(-8deg);}to{transform:scale(1) rotate(0);}}
+    .checkring svg{stroke-dasharray:14;stroke-dashoffset:14;animation:draw .35s ease forwards .6s;}
+    @keyframes draw{to{stroke-dashoffset:0;}}
+    .btn-primary,.btn-outline{transition:transform 100ms ease;}
+    .btn-primary:active,.btn-outline:active{transform:scale(0.96);}
+  </style>
+</helmet>
+<div class="screen">
+  <div class="content">
+    <div class="topbar">
+      <div class="icnbtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></div>
+      <div class="title">Match Result</div>
+    </div>
+
+    <div class="resultcard">
+      <svg class="trophy" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 4"/><path d="M17 5h3a3 3 0 0 1-3 4"/></svg>
+      <div class="resulttext">Mumbai Strikers won by 6 wickets</div>
+      <div class="resultsub">with 27 balls remaining</div>
+      <div class="mvp">Player of the Match &middot; <b>Rohit Sharma</b> &mdash; 58* (34)</div>
+    </div>
+
+    <div class="scoresum">
+      <div class="scorerow"><div class="team">AUS</div><div class="val">194-6 (20)</div></div>
+      <div class="scorerow"><div class="team">IND</div><div class="val">195-4 (16.3)</div></div>
+    </div>
+
+    <div class="reportcard">
+      <div class="reporthead">
+        <div class="pdfic"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div><div class="reporttitle">Full Scorecard PDF</div><div class="reportmeta">Auto-generated from delivery history</div></div>
+      </div>
+      <div class="stateswatches">
+        <div class="swatch">
+          <div class="swatchlabel">Generating</div>
+          <div class="progressbar"><div class="fill"></div></div>
+          <div class="swatchtext">Compiling report&hellip;</div>
+        </div>
+        <div class="swatch">
+          <div class="swatchlabel">Ready</div>
+          <div class="readybadge"><span class="checkring"><svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>2.4 MB</div>
+          <div class="swatchtext">Ready to download</div>
+        </div>
+      </div>
+      <div class="actrow">
+        <div class="btn-primary"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><polyline points="7 10 12 15 17 10"/><path d="M20 21H4"/></svg>Download PDF</div>
+        <div class="btn-outline">Share</div>
+      </div>
+    </div>
+
+    <div class="breakdown">
+      <div class="breaklabel">India &middot; batting</div>
+      <div class="brow"><span>Rohit Sharma*</span><b>58 (34)</b></div>
+      <div class="brow"><span>Hardik Pandya</span><b>22 (18)</b></div>
+      <div class="brow"><span>Ishan Kishan (not out)</span><b>41 (22)</b></div>
+    </div>
+  </div>
+  <div class="footer">
+    <div class="newmatch">New Match</div>
+    <div class="backhome">Back to Home</div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>
